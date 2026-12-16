@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| DomainRandomization | M01 perception.detection | supervised | from_scratch | pass | 0.597 mean over 3 seeds (range 0.561 - 0.635) |
+| DomainRandomization | M01 perception.detection | supervised | from_scratch | pass | 0.590 mean over 4 seeds (range 0.561 - 0.635) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Tobin et al., Domain Randomization for Transferring Deep Neural Networks 
 | dr_rand | 777 | pass | mAP50_FL36_36cls | 0.635 | 7.861 -> 0.913 | 0.85 | map50_fl36c=0.000, sec_per_epoch=100.900, peak_vram_gb=0.840, params=14434489 |
 | dr_rand_s778 | 778 | pass | mAP50_FL36_36cls | 0.561 | 7.791 -> 0.934 | 0.83 | map50_fl36c=0.000, sec_per_epoch=99.300, peak_vram_gb=0.840, params=14434489 |
 | dr_rand_s779 | 779 | pass | mAP50_FL36_36cls | 0.593 | 7.461 -> 0.953 | 0.82 | map50_fl36c=0.001, sec_per_epoch=97.400, peak_vram_gb=0.840, params=14434489 |
+| dr_rand_s780 | 780 | pass | mAP50_FL36_36cls | 0.569 | 7.378 -> 0.955 | 0.88 | map50_fl36c=0.000, sec_per_epoch=104.300, peak_vram_gb=0.840, params=14434489 |
 
 Reference - fp32 reference:
 
@@ -31,6 +32,7 @@ Reference - fp32 reference:
 | base_fp32 | 777 | pass | mAP50_FL36_36cls | 0.578 | 7.828 -> 0.908 | 0.83 | sec_per_epoch=98.600, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s778 | 778 | pass | mAP50_FL36_36cls | 0.607 | 7.858 -> 0.893 | 0.83 | sec_per_epoch=98.800, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s779 | 779 | pass | mAP50_FL36_36cls | 0.587 | 7.513 -> 0.915 | 0.81 | sec_per_epoch=97.000, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s780 | 780 | pass | mAP50_FL36_36cls | 0.591 | 7.302 -> 0.915 | 0.86 | sec_per_epoch=102.600, peak_vram_gb=0.840, params=14434489 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -43,7 +45,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method dr --name dr_rand --epochs 30 --lr 0.0001
