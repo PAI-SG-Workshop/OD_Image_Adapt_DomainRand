@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "dr_rand_model.pth",
+      "run": "dr_rand",
+      "sha256": "74ba8d3331500ae37512a81dd621089fd8977ba97d0ff5b48add323b0ef12e6e",
+      "bytes": 57833574
+    }
+  ]
+}
